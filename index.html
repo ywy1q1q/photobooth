@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Moments｜復古四格拍貼</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-theme="cherry">
+    <main class="studio">
+      <header class="lightbox">
+        <h1 lang="en">PHOTOBOOTH</h1>
+      </header>
+
+      <section class="machine" aria-label="四格拍貼機">
+        <section id="capture-screen" class="machine-panel" data-state="idle" data-color-mode="monochrome" aria-label="拍照">
+          <div class="viewfinder">
+            <video id="camera" autoplay muted playsinline aria-label="相機即時預覽" aria-hidden="true"></video>
+            <div id="countdown" class="countdown" role="status" aria-atomic="true"></div>
+            <button id="color-mode" class="color-mode" type="button" aria-label="黑白，切換為彩色">黑白</button>
+            <span id="shot-progress" class="shot-progress" aria-hidden="true">1/4</span>
+          </div>
+
+          <div class="control-deck">
+            <button id="camera-button" class="button button--primary" type="button" aria-label="開啟相機" aria-describedby="camera-status"><span lang="en">START</span></button>
+            <div id="progress" class="progress" aria-hidden="true">
+              <span><canvas width="96" height="120" hidden></canvas></span>
+              <span><canvas width="96" height="120" hidden></canvas></span>
+              <span><canvas width="96" height="120" hidden></canvas></span>
+              <span><canvas width="96" height="120" hidden></canvas></span>
+            </div>
+            <p id="camera-status" class="camera-status" role="status" aria-atomic="true"></p>
+          </div>
+        </section>
+
+        <section id="result-screen" class="machine-panel result" aria-labelledby="result-heading" hidden>
+          <h2 id="result-heading" class="visually-hidden" tabindex="-1">四格照片</h2>
+          <div class="printer">
+            <div class="printer-slot" aria-hidden="true"></div>
+            <div class="paper-window">
+              <img id="photo-strip" class="photo-strip" alt="依照拍攝順序排列的四格照片" width="772" height="3790" />
+            </div>
+          </div>
+          <div id="result-actions" class="result-actions" hidden>
+            <a id="download-photo" class="button button--primary" download>下載照片</a>
+            <button id="retake" class="button button--secondary" type="button">再拍一次</button>
+          </div>
+        </section>
+      </section>
+
+      <details class="appearance">
+        <summary aria-label="拍貼機外觀">外觀</summary>
+        <fieldset class="themes">
+          <legend class="visually-hidden">拍貼機外觀</legend>
+          <div class="theme-options">
+            <label class="theme-option">
+              <input type="radio" name="theme" value="cherry" checked />
+              <span class="swatch swatch--cherry" aria-hidden="true"></span>
+              <span>櫻桃紅</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="fern" />
+              <span class="swatch swatch--fern" aria-hidden="true"></span>
+              <span>蕨葉綠</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="night" />
+              <span class="swatch swatch--night" aria-hidden="true"></span>
+              <span>午夜藍</span>
+            </label>
+          </div>
+        </fieldset>
+      </details>
+    </main>
+    <div id="fill-light" class="fill-light" aria-hidden="true"></div>
+  </body>
+</html>
