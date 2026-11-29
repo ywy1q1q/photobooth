@@ -247,7 +247,7 @@ function createPhotoPaper() {
   context.font = 'italic bold 50px Georgia, serif';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.fillText('Little Moments', paper.width / 2, paper.height - PAPER_FOOTER / 2);
+  context.fillText('Have nice day.', paper.width / 2, paper.height - PAPER_FOOTER / 2);
   return { paper, context };
 }
 

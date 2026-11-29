@@ -34,14 +34,26 @@ body[data-theme="night"] {
 [hidden] { display: none !important; }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
   color: var(--ink);
   background-color: var(--wall);
-  background-image: url("paper-grain.png"), radial-gradient(ellipse at 50% 24%, var(--wall-lit), transparent 76%);
-  background-size: 256px 256px, cover;
-  background-blend-mode: soft-light, normal;
+  background-image: radial-gradient(ellipse at 50% 24%, var(--wall-lit), transparent 76%);
+}
+
+/* Keep the opaque grain from covering the wall color on iOS Safari. */
+body::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("paper-grain.png") repeat 0 0 / 256px 256px;
+  filter: contrast(1.8) brightness(.5);
+  opacity: .18;
+  content: "";
+  pointer-events: none;
 }
 
 button, input { font: inherit; }
